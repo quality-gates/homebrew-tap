@@ -91,7 +91,7 @@ class TapTrustTest < Minitest::Test
           command) [[ "$2" == trust && "$BREW_SUPPORTS_TRUST" == true ]] ;;
           tap) git clone --quiet "$3" "$TAP_DIRECTORY" ;;
           trust)
-            [[ "$2" == quality-gates/tap && "$BREW_TRUST_FAILS" == false ]]
+            [[ "$2" == quality-gates/tap && "$BREW_TRUST_FAILS" == false ]] || exit 1
             touch "$TRUST_STATE"
             ;;
           --repo) printf '%s\n' "$TAP_DIRECTORY" ;;
