@@ -6,13 +6,13 @@ class Messpy < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/quality-gates/messpy/releases/download/v0.1.24/messpy_0.1.24_darwin_arm64.tar.gz?version=0.1.24"
-      sha256 "8390cc488d5e4bcb4b507beb37dbcb9757aa4a48ad87a318ddeac50183c30bfa"
+      url "https://github.com/quality-gates/messpy/releases/download/v0.1.25/messpy_0.1.25_darwin_arm64.tar.gz?version=0.1.25"
+      sha256 "9346c0cbf04fdf23437a496cf5b0c1a363d098bcb7bfd9fd6059cd6ed50d8d4f"
     end
 
     on_intel do
-      url "https://github.com/quality-gates/messpy/releases/download/v0.1.24/messpy_0.1.24_darwin_amd64.tar.gz?version=0.1.24"
-      sha256 "4f261e14881e8cc353ee9ab31a698924da9d536a685b9d4b57418fc684946c69"
+      url "https://github.com/quality-gates/messpy/releases/download/v0.1.25/messpy_0.1.25_darwin_amd64.tar.gz?version=0.1.25"
+      sha256 "1bb71ccead8ce9b13462f104ba49fc7280d8e8b0055700f2442b861bf58a17ab"
     end
   end
 
@@ -22,6 +22,6 @@ class Messpy < Formula
   end
 
   test do
-    assert_match "0.1.24", shell_output("#{bin}/messpy --version")
+    assert_match "0.1.25", shell_output("#{bin}/messpy --version")
   end
 end
