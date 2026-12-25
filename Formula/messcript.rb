@@ -6,13 +6,13 @@ class Messcript < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/quality-gates/messcript/releases/download/v0.1.22/messcript_0.1.22_darwin_arm64.tar.gz?version=0.1.22"
-      sha256 "16ed8a359067218acd8ebd2e0352e9072f9f1c70110ea2b639b2e8eaae8a440c"
+      url "https://github.com/quality-gates/messcript/releases/download/v0.1.23/messcript_0.1.23_darwin_arm64.tar.gz?version=0.1.23"
+      sha256 "188962b87aa0fb81f326cdbb8b2be9252475630a343ca8a71e48d2c64d25f098"
     end
 
     on_intel do
-      url "https://github.com/quality-gates/messcript/releases/download/v0.1.22/messcript_0.1.22_darwin_amd64.tar.gz?version=0.1.22"
-      sha256 "9b710518eb006395254c233046346539985bd66cb9d3efc8dbe166d66c4c6dcd"
+      url "https://github.com/quality-gates/messcript/releases/download/v0.1.23/messcript_0.1.23_darwin_amd64.tar.gz?version=0.1.23"
+      sha256 "75d2b109e2a43a089260d77e6c06417cb45791998f7d5932d3720d90cedc85c5"
     end
   end
 
@@ -22,6 +22,6 @@ class Messcript < Formula
   end
 
   test do
-    assert_match "0.1.22", shell_output("#{bin}/messcript --version")
+    assert_match "0.1.23", shell_output("#{bin}/messcript --version")
   end
 end
