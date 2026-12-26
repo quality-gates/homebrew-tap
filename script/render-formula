@@ -16,6 +16,12 @@ module MessFormula
     raise ArgumentError, "invalid arm64 SHA-256" unless SHA256.match?(arm64_sha)
     raise ArgumentError, "invalid amd64 SHA-256" unless SHA256.match?(amd64_sha)
 
+    if metadata[:source]
+      raise ArgumentError, "expected one source checksum" unless arm64_sha == amd64_sha
+
+      return swift_formula(tool, version, arm64_sha)
+    end
+
     <<~RUBY
       class #{metadata.fetch(:class_name)} < Formula
         desc "#{metadata.fetch(:description)}"
@@ -42,6 +48,34 @@ module MessFormula
 
         test do
           assert_match "#{version}", shell_output("\#{bin}/#{tool} --version")
+        end
+      end
+    RUBY
+  end
+
+  def swift_formula(tool, version, checksum)
+    archive = ToolRegistry.archive_names(tool, version).first
+    <<~RUBY
+      class Mutaswift < Formula
+        desc "#{ToolRegistry.fetch(tool).fetch(:description)}"
+        homepage "https://github.com/quality-gates/mutaswift"
+        url "https://github.com/quality-gates/mutaswift/releases/download/v#{version}/#{archive}"
+        sha256 "#{checksum}"
+        license "MIT"
+
+        depends_on xcode: ["16.0", :build]
+        depends_on macos: :sonoma
+
+        def install
+          system "swift", "build", "--disable-sandbox", "-c", "release"
+          bin.install ".build/release/mutaswift"
+        end
+
+        test do
+          assert_match version.to_s, shell_output("\#{bin}/mutaswift --version")
+          (testpath/"Package.swift").write "// swift-tools-version: 6.0"
+          (testpath/"Sources/Flag.swift").write "func enabled() -> Bool { true }"
+          assert_match "boolean", shell_output("\#{bin}/mutaswift --dry-run")
         end
       end
     RUBY

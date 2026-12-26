@@ -33,6 +33,11 @@ module ToolRegistry
     "mutarust" => {
       class_name: "Mutarust",
       description: "Mutation testing for Rust"
+    },
+    "mutaswift" => {
+      class_name: "Mutaswift",
+      description: "Mutation testing for Swift",
+      source: true
     }
   }.freeze
   ANCILLARY_ASSETS = {
@@ -59,7 +64,8 @@ module ToolRegistry
   end
 
   def archive_names(tool, version)
-    fetch(tool)
+    return ["#{tool}-#{version}.tar.gz"] if fetch(tool)[:source]
+
     %W[
       #{tool}_#{version}_darwin_amd64.tar.gz
       #{tool}_#{version}_darwin_arm64.tar.gz

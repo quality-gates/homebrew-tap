@@ -15,13 +15,16 @@ brew install quality-gates/tap/messharp
 brew install quality-gates/tap/messpy
 brew install quality-gates/tap/messrust
 brew install quality-gates/tap/mutago
+brew install quality-gates/tap/mutaswift
 ```
 
 After `brew tap quality-gates/tap`, the shorter form also works:
 
 ```bash
-brew install messcript messfsharp messgo messharp messpy messrust mutago
+brew install messcript messfsharp messgo messharp messpy messrust mutago mutaswift
 ```
+
+[mutaswift](https://github.com/quality-gates/mutaswift) builds from source on macOS 14 or later using Xcode 16 or newer. The same source archive serves both Apple silicon and Intel.
 
 Upgrade installed tools with `brew update` followed by `brew upgrade <tool>`.
 

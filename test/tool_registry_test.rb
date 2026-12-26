@@ -4,10 +4,14 @@ require "minitest/autorun"
 require_relative "../script/tool_registry"
 
 class ToolRegistryTest < Minitest::Test
-  EXPECTED_TOOLS = %w[messcript messfsharp messgo messharp messpy messrust mutago mutarust].freeze
+  EXPECTED_TOOLS = %w[messcript messfsharp messgo messharp messpy messrust mutago mutarust mutaswift].freeze
 
   def test_lists_the_supported_formula_inventory
     assert_equal EXPECTED_TOOLS, ToolRegistry.names
+  end
+
+  def test_one_swift_source_archive_for_both_architectures
+    assert_equal %w[checksums.txt mutaswift-1.2.3.tar.gz], ToolRegistry.release_asset_names("mutaswift", "1.2.3")
   end
 
   def test_records_mutago_metadata
