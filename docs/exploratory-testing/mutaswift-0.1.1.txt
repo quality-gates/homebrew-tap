@@ -1,0 +1,26 @@
+mutaswift 0.1.1 | macOS 26.7.3 arm64 | Xcode 27.3
+
+Immutable upstream release 498773605
+Commit fd77db57b09a7c5326930a45e9afdd20ec009420
+Archive mutaswift-0.1.1.tar.gz
+SHA-256 8e01f26b9dfd6b5181b78289978ba3cbfdd56cf472208244e1799ef8f8db2084
+
+The publish workflow verification step ran locally against the public release.
+It resolved the annotated tag to the expected commit and checked checksums.txt.
+Both architectures use the same SwiftPM source archive.
+The downloaded archive matched the archive installed through a temporary tap.
+
+Generator and workflow tests
+51 runs, 328 assertions, 0 failures, 0 errors, 0 skips
+Formula inventory passed
+brew style passed
+brew audit --strict --online passed
+
+Local Homebrew build and brew test
+mutaswift --version printed mutaswift 0.1.1
+mutaswift --dry-run found the Boolean literal in the formula test
+mutaswift --dry-run Benchmarks/Fixture returned 31 edits
+
+Upstream make uat
+10 acceptance tests passed
+58/58 instrumented outcomes match individual SwiftPM builds

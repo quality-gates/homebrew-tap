@@ -63,8 +63,13 @@ jobs:
           [[ "$RELEASE_ID" =~ ^[0-9]+$ ]]
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$REQUEST_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$ ]]
-          ARM64_ASSET="${TOOL}_${VERSION}_darwin_arm64.tar.gz"
-          AMD64_ASSET="${TOOL}_${VERSION}_darwin_amd64.tar.gz"
+          expected_manifest="$(ruby script/tool_registry.rb archives "$TOOL" "$VERSION")"
+          archives=()
+          while IFS= read -r name; do archives+=("$name"); done <<<"$expected_manifest"
+          patterns=()
+          for archive in "${archives[@]}"; do patterns+=(--pattern "$archive"); done
+          AMD64_ASSET="${archives[0]}"
+          ARM64_ASSET="${archives[1]:-${archives[0]}}"
 
           release="$(gh api "repos/quality-gates/$TOOL/releases/$RELEASE_ID")"
           test "$(jq -r .tag_name <<<"$release")" = "$TAG"
@@ -94,8 +99,7 @@ jobs:
 
           mkdir dist
           script/retry-network gh release download "$TAG" --repo "quality-gates/$TOOL" --dir dist \
-            --pattern "$AMD64_ASSET" --pattern "$ARM64_ASSET" --pattern checksums.txt
-          expected_manifest="$(printf '%s\n' "$AMD64_ASSET" "$ARM64_ASSET" | LC_ALL=C sort)"
+            "${patterns[@]}" --pattern checksums.txt
           manifest_assets="$(awk 'NF == 2 { sub(/^\*/, "", $2); print $2 }' dist/checksums.txt | LC_ALL=C sort)"
           test "$manifest_assets" = "$expected_manifest"
           (cd dist && sha256sum -c checksums.txt)
