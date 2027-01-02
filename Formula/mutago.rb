@@ -6,13 +6,13 @@ class Mutago < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/quality-gates/mutago/releases/download/v2.10.47/mutago_2.10.47_darwin_arm64.tar.gz?version=2.10.47"
-      sha256 "6a4d17ce46601db37a99aba4ff3b33f2276f1cfdf6bb99a97e7638b47eb9ae0a"
+      url "https://github.com/quality-gates/mutago/releases/download/v2.10.49/mutago_2.10.49_darwin_arm64.tar.gz?version=2.10.49"
+      sha256 "9a09e3928c59651325515e29d022223a30c11f41c884e03e105941cc7b0c9aac"
     end
 
     on_intel do
-      url "https://github.com/quality-gates/mutago/releases/download/v2.10.47/mutago_2.10.47_darwin_amd64.tar.gz?version=2.10.47"
-      sha256 "c744cac9d737c7763b7d7bec9fcbadb587c3469beab61d4ad717a10e6fcff3b6"
+      url "https://github.com/quality-gates/mutago/releases/download/v2.10.49/mutago_2.10.49_darwin_amd64.tar.gz?version=2.10.49"
+      sha256 "46ebf12ec57022231e570454455359e9081abeaa1a0d38f29ed1bed36cf9bbca"
     end
   end
 
@@ -22,6 +22,6 @@ class Mutago < Formula
   end
 
   test do
-    assert_match "2.10.47", shell_output("#{bin}/mutago --version")
+    assert_match "2.10.49", shell_output("#{bin}/mutago --version")
   end
 end
