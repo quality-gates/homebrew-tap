@@ -1,8 +1,8 @@
 class Mutaswift < Formula
   desc "Mutation testing for Swift"
   homepage "https://github.com/quality-gates/mutaswift"
-  url "https://github.com/quality-gates/mutaswift/releases/download/v0.1.1/mutaswift-0.1.1.tar.gz"
-  sha256 "8e01f26b9dfd6b5181b78289978ba3cbfdd56cf472208244e1799ef8f8db2084"
+  url "https://github.com/quality-gates/mutaswift/releases/download/v0.2.0/mutaswift-0.2.0.tar.gz"
+  sha256 "fda90afec55f1020fd67b9db2a05b5889031ef16c5b40366632433cf7fa2d816"
   license "MIT"
 
   depends_on xcode: ["16.0", :build]
